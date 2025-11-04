@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JACK STORE - Top Up Game Termurah & Tercepat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #ff5722;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), #0d47a1);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e64a19;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #0d9c6d;
+        }
+
+        /* Games Section */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .game-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .game-img {
+            height: 150px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .game-info {
+            padding: 1.5rem;
+        }
+
+        .game-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .game-info p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Top Up Section */
+        .topup-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .topup-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .diamond-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .diamond-option {
+            background-color: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .diamond-option:hover {
+            border-color: var(--primary);
+        }
+
+        .diamond-option.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .diamond-amount {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .diamond-price {
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary);
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary);
+            background-color: #e3f2fd;
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .qris-container {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #f8fafc;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .qris-image {
+            max-width: 250px;
+            margin: 0 auto 1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .qris-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .payment-status {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .payment-status.success {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .payment-status.pending {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .payment-status.failed {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* Transaction History */
+        .transaction-history {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-info h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .transaction-info p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .transaction-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-failed {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .modal h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            color: #64748b;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .admin-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .topup-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .diamond-options {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <h1>JACK <span>STORE</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#games">Game</a></li>
+                    <li><a href="#topup">Top Up</a></li>
+                    <li><a href="#transactions">Riwayat</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                    <li><a href="#" id="admin-link">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Top Up Game Termurah & Tercepat</h2>
+            <p>Dapatkan diamond, koin, dan item game favorit Anda dengan harga terbaik. Proses otomatis 24 jam tanpa perlu menunggu lama.</p>
+            <a href="#games" class="btn">Top Up Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="section" id="games">
+        <div class="container">
+            <div class="section-title">
+                <h2>Game Populer</h2>
+            </div>
+            <div class="games-grid">
+                <div class="game-card" data-game="freefire">
+                    <img src="https://i.ibb.co/0Q8L2Zy/free-fire.jpg" alt="Free Fire" class="game-img">
+                    <div class="game-info">
+                        <h3>Free Fire</h3>
+                        <p>Top Up Diamond FF dengan harga termurah</p>
+                        <button class="btn topup-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Top Up</button>
+                    </div>
+                </div>
+                <div class="game-card" data-game="mobilelegends">
+                    <img src="https://i.ibb.co/7Y8sK9N/mobile-legends.jpg" alt="Mobile Legends" class="game-img">
+                    <div class="game-info">
+                        <h3>Mobile Legends</h3>
+                        <p>Top Up Diamond ML dengan proses cepat</p>
+                        <button class="btn topup-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Top Up</button>
+                    </div>
+                </div>
+                <div class="game-card" data-game="pubg">
+                    <img src="https://i.ibb.co/6vT0X5v/pubg-mobile.jpg" alt="PUBG Mobile" class="game-img">
+                    <div class="game-info">
+                        <h3>PUBG Mobile</h3>
+                        <p>Top Up UC PUBG dengan harga terbaik</p>
+                        <button class="btn topup-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Top Up</button>
+                    </div>
+                </div>
+                <div class="game-card" data-game="genshin">
+                    <img src="https://i.ibb.co/0mZ7j1Y/genshin-impact.jpg" alt="Genshin Impact" class="game-img">
+                    <div class="game-info">
+                        <h3>Genshin Impact</h3>
+                        <p>Top Up Genesis Crystal dengan mudah</p>
+                        <button class="btn topup-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Top Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Up Section -->
+    <section class="section" id="topup">
+        <div class="container">
+            <div class="section-title">
+                <h2>Top Up Diamond</h2>
+            </div>
+            <div class="topup-container">
+                <div class="topup-form">
+                    <h3 style="margin-bottom: 1.5rem;">Form Top Up</h3>
+                    <div class="form-group">
+                        <label for="game-select">Pilih Game</label>
+                        <select id="game-select" class="form-control">
+                            <option value="">-- Pilih Game --</option>
+                            <option value="freefire">Free Fire</option>
+                            <option value="mobilelegends">Mobile Legends</option>
+                            <option value="pubg">PUBG Mobile</option>
+                            <option value="genshin">Genshin Impact</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="player-id">Player ID</label>
+                        <input type="text" id="player-id" class="form-control" placeholder="Masukkan Player ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="nickname">Nickname</label>
+                        <input type="text" id="nickname" class="form-control" placeholder="Masukkan Nickname">
+                    </div>
+                    <div class="form-group">
+                        <label>Pilih Jumlah Diamond</label>
+                        <div class="diamond-options" id="diamond-options">
+                            <!-- Opsi diamond akan dimuat berdasarkan game yang dipilih -->
+                        </div>
+                    </div>
+                    <button id="buy-btn" class="btn" style="width: 100%;" disabled>Beli Sekarang</button>
+                </div>
+                <div class="payment-section">
+                    <h3 style="margin-bottom: 1.5rem;">Metode Pembayaran</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method selected" data-method="qris">
+                            <div class="payment-icon">💳</div>
+                            <div>QRIS</div>
+                        </div>
+                        <div class="payment-method" data-method="bank">
+                            <div class="payment-icon">🏦</div>
+                            <div>Transfer Bank</div>
+                        </div>
+                        <div class="payment-method" data-method="ewallet">
+                            <div class="payment-icon">📱</div>
+                            <div>E-Wallet</div>
+                        </div>
+                    </div>
+                    <div class="qris-container" id="qris-container">
+                        <h4 style="margin-bottom: 1rem;">Scan QRIS untuk Pembayaran</h4>
+                        <div class="qris-image">
+                            <img src="https://files.catbox.moe/mt63jd.jpg" alt="QRIS JACK STORE">
+                        </div>
+                        <p>Scan kode QR di atas menggunakan aplikasi e-wallet atau mobile banking Anda</p>
+                        <div class="payment-status pending" id="payment-pending">
+                            <i class="fas fa-clock"></i> Menunggu Pembayaran...
+                        </div>
+                        <div class="payment-status success" id="payment-success">
+                            <i class="fas fa-check-circle"></i> Pembayaran Berhasil! Diamond akan dikirim otomatis.
+                        </div>
+                        <div class="payment-status failed" id="payment-failed">
+                            <i class="fas fa-times-circle"></i> Pembayaran Gagal! Silakan coba lagi.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Transaction History -->
+            <div class="transaction-history" id="transaction-history">
+                <h3 style="margin-bottom: 1.5rem;">Riwayat Transaksi</h3>
+                <div id="transaction-list">
+                    <!-- Daftar transaksi akan dimuat di sini -->
+                </div>
+            </div>
+            
+            <!-- Admin Panel -->
+            <div class="admin-panel" id="admin-panel">
+                <h3 style="margin-bottom: 1.5rem;">Panel Admin - Semua Transaksi</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID Transaksi</th>
+                            <th>Game</th>
+                            <th>Player ID</th>
+                            <th>Item</th>
+                            <th>Harga</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-transaction-list">
+                        <!-- Daftar transaksi admin akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Konfirmasi -->
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content">
+            <h3>Konfirmasi Pembelian</h3>
+            <p id="modal-message">Anda akan membeli <span id="modal-diamond">0 Diamond</span> untuk <span id="modal-game">Free Fire</span> seharga <span id="modal-price">Rp 0</span></p>
+            <div class="modal-buttons">
+                <button class="btn" id="confirm-btn">Konfirmasi</button>
+                <button class="btn btn-secondary" id="cancel-btn">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JACK STORE</h3>
+                    <p>Platform top up game terpercaya dengan harga termurah dan proses otomatis 24 jam.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Top Up Free Fire</a></li>
+                        <li><a href="#">Top Up Mobile Legends</a></li>
+                        <li><a href="#">Top Up PUBG Mobile</a></li>
+                        <li><a href="#">Top Up Genshin Impact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cara Top Up</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak Kami</h3>
+                    <ul class="footer-links">
+                        <li>Email: support@jackstore.com</li>
+                        <li>WhatsApp: +62 812-3456-7890</li>
+                        <li>Instagram: @jackstore.id</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 JACK STORE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data diamond untuk setiap game
+        const diamondData = {
+            freefire: [
+                { amount: "70 Diamond", price: "Rp 10.000", value: 70 },
+                { amount: "140 Diamond", price: "Rp 20.000", value: 140 },
+                { amount: "355 Diamond", price: "Rp 50.000", value: 355 },
+                { amount: "720 Diamond", price: "Rp 100.000", value: 720 },
+                { amount: "1450 Diamond", price: "Rp 200.000", value: 1450 },
+                { amount: "2180 Diamond", price: "Rp 300.000", value: 2180 }
+            ],
+            mobilelegends: [
+                { amount: "86 Diamond", price: "Rp 20.000", value: 86 },
+                { amount: "172 Diamond", price: "Rp 40.000", value: 172 },
+                { amount: "257 Diamond", price: "Rp 60.000", value: 257 },
+                { amount: "429 Diamond", price: "Rp 100.000", value: 429 },
+                { amount: "857 Diamond", price: "Rp 200.000", value: 857 },
+                { amount: "2142 Diamond", price: "Rp 500.000", value: 2142 }
+            ],
+            pubg: [
+                { amount: "60 UC", price: "Rp 15.000", value: 60 },
+                { amount: "325 UC", price: "Rp 75.000", value: 325 },
+                { amount: "660 UC", price: "Rp 150.000", value: 660 },
+                { amount: "1800 UC", price: "Rp 400.000", value: 1800 },
+                { amount: "3850 UC", price: "Rp 850.000", value: 3850 },
+                { amount: "8100 UC", price: "Rp 1.700.000", value: 8100 }
+            ],
+            genshin: [
+                { amount: "60 Genesis", price: "Rp 15.000", value: 60 },
+                { amount: "330 Genesis", price: "Rp 80.000", value: 330 },
+                { amount: "1090 Genesis", price: "Rp 250.000", value: 1090 },
+                { amount: "2240 Genesis", price: "Rp 500.000", value: 2240 },
+                { amount: "3880 Genesis", price: "Rp 850.000", value: 3880 },
+                { amount: "8080 Genesis", price: "Rp 1.700.000", value: 8080 }
+            ]
+        };
+
+        // Data nama game
+        const gameNames = {
+            freefire: "Free Fire",
+            mobilelegends: "Mobile Legends",
+            pubg: "PUBG Mobile",
+            genshin: "Genshin Impact"
+        };
+
+        // Elemen DOM
+        const gameSelect = document.getElementById('game-select');
+        const diamondOptions = document.getElementById('diamond-options');
+        const buyBtn = document.getElementById('buy-btn');
+        const qrisContainer = document.getElementById('qris-container');
+        const paymentPending = document.getElementById('payment-pending');
+        const paymentSuccess = document.getElementById('payment-success');
+        const paymentFailed = document.getElementById('payment-failed');
+        const modal = document.getElementById('confirmation-modal');
+        const modalMessage = document.getElementById('modal-message');
+        const modalDiamond = document.getElementById('modal-diamond');
+        const modalGame = document.getElementById('modal-game');
+        const modalPrice = document.getElementById('modal-price');
+        const confirmBtn = document.getElementById('confirm-btn');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const topupButtons = document.querySelectorAll('.topup-btn');
+        const transactionHistory = document.getElementById('transaction-history');
+        const transactionList = document.getElementById('transaction-list');
+        const adminPanel = document.getElementById('admin-panel');
+        const adminTransactionList = document.getElementById('admin-transaction-list');
+        const adminLink = document.getElementById('admin-link');
+
+        // Variabel global
+        let selectedGame = '';
+        let selectedDiamond = null;
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+        let adminTransactions = JSON.parse(localStorage.getItem('adminTransactions')) || [];
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTransactionHistory();
+            loadAdminTransactions();
+        });
+
+        // Event listener untuk tombol top up di kartu game
+        topupButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const gameCard = this.closest('.game-card');
+                const gameId = gameCard.getAttribute('data-game');
+                
+                // Set game di dropdown
+                gameSelect.value = gameId;
+                
+                // Load diamond options
+                loadDiamondOptions(gameId);
+                
+                // Scroll ke form top up
+                document.getElementById('topup').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Event listener untuk dropdown game
+        gameSelect.addEventListener('change', function() {
+            const gameId = this.value;
+            if (gameId) {
+                loadDiamondOptions(gameId);
+            } else {
+                diamondOptions.innerHTML = '';
+                buyBtn.disabled = true;
+            }
+        });
+
+        // Event listener untuk admin link
+        adminLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            adminPanel.style.display = 'block';
+            transactionHistory.style.display = 'none';
+            document.getElementById('topup').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Fungsi untuk memuat opsi diamond berdasarkan game
+        function loadDiamondOptions(gameId) {
+            selectedGame = gameId;
+            diamondOptions.innerHTML = '';
+            
+            if (diamondData[gameId]) {
+                diamondData[gameId].forEach((diamond, index) => {
+                    const diamondOption = document.createElement('div');
+                    diamondOption.className = 'diamond-option';
+                    diamondOption.innerHTML = `
+                        <div class="diamond-amount">${diamond.amount}</div>
+                        <div class="diamond-price">${diamond.price}</div>
+                    `;
+                    
+                    diamondOption.addEventListener('click', function() {
+                        // Hapus selected dari semua opsi
+                        document.querySelectorAll('.diamond-option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        
+                        // Tambahkan selected ke opsi yang diklik
+                        this.classList.add('selected');
+                        
+                        // Simpan diamond yang dipilih
+                        selectedDiamond = diamond;
+                        
+                        // Aktifkan tombol beli
+                        buyBtn.disabled = false;
+                    });
+                    
+                    diamondOptions.appendChild(diamondOption);
+                });
+            }
+        }
+
+        // Event listener untuk tombol beli
+        buyBtn.addEventListener('click', function() {
+            const playerId = document.getElementById('player-id').value;
+            const nickname = document.getElementById('nickname').value;
+            
+            if (!playerId || !nickname) {
+                alert('Harap isi Player ID dan Nickname!');
+                return;
+            }
+            
+            if (!selectedDiamond) {
+                alert('Harap pilih jumlah diamond!');
+                return;
+            }
+            
+            // Tampilkan modal konfirmasi
+            modalDiamond.textContent = selectedDiamond.amount;
+            modalGame.textContent = gameNames[selectedGame];
+            modalPrice.textContent = selectedDiamond.price;
+            modal.style.display = 'flex';
+        });
+
+        // Event listener untuk tombol konfirmasi di modal
+        confirmBtn.addEventListener('click', function() {
+            // Sembunyikan modal
+            modal.style.display = 'none';
+            
+            // Tampilkan QRIS
+            qrisContainer.style.display = 'block';
+            
+            // Tampilkan status pembayaran pending
+            paymentPending.style.display = 'block';
+            paymentSuccess.style.display = 'none';
+            paymentFailed.style.display = 'none';
+            
+            // Buat transaksi baru
+            const transactionId = 'TRX-' + Date.now();
+            const playerId = document.getElementById('player-id').value;
+            const nickname = document.getElementById('nickname').value;
+            
+            const transaction = {
+                id: transactionId,
+                game: selectedGame,
+                gameName: gameNames[selectedGame],
+                playerId: playerId,
+                nickname: nickname,
+                item: selectedDiamond.amount,
+                price: selectedDiamond.price,
+                status: 'pending',
+                date: new Date().toLocaleString('id-ID')
+            };
+            
+            // Simpan transaksi
+            transactions.unshift(transaction);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+            
+            // Simpan di admin transactions
+            adminTransactions.unshift(transaction);
+            localStorage.setItem('adminTransactions', JSON.stringify(adminTransactions));
+            
+            // Update riwayat transaksi
+            loadTransactionHistory();
+            loadAdminTransactions();
+            
+            // Simulasi pembayaran berhasil setelah 10 detik
+            setTimeout(function() {
+                // Update status transaksi
+                transaction.status = 'success';
+                localStorage.setItem('transactions', JSON.stringify(transactions));
+                
+                // Update di admin
+                const adminTx = adminTransactions.find(tx => tx.id === transactionId);
+                if (adminTx) adminTx.status = 'success';
+                localStorage.setItem('adminTransactions', JSON.stringify(adminTransactions));
+                
+                // Update UI
+                paymentPending.style.display = 'none';
+                paymentSuccess.style.display = 'block';
+                
+                // Update riwayat transaksi
+                loadTransactionHistory();
+                loadAdminTransactions();
+                
+                // Reset form setelah pembayaran berhasil
+                setTimeout(function() {
+                    resetForm();
+                }, 3000);
+            }, 10000);
+        });
+
+        // Event listener untuk tombol batal di modal
+        cancelBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        // Fungsi untuk mereset form
+        function resetForm() {
+            document.getElementById('player-id').value = '';
+            document.getElementById('nickname').value = '';
+            gameSelect.value = '';
+            diamondOptions.innerHTML = '';
+            qrisContainer.style.display = 'none';
+            paymentPending.style.display = 'none';
+            paymentSuccess.style.display = 'none';
+            paymentFailed.style.display = 'none';
+            selectedGame = '';
+            selectedDiamond = null;
+            buyBtn.disabled = true;
+            
+            // Hapus selected dari semua opsi diamond
+            document.querySelectorAll('.diamond-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+        }
+
+        // Event listener untuk metode pembayaran
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                // Hapus selected dari semua metode
+                document.querySelectorAll('.payment-method').forEach(m => {
+                    m.classList.remove('selected');
+                });
+                
+                // Tambahkan selected ke metode yang diklik
+                this.classList.add('selected');
+                
+                // Jika QRIS dipilih, tampilkan QRIS
+                if (this.getAttribute('data-method') === 'qris') {
+                    qrisContainer.style.display = 'block';
+                } else {
+                    qrisContainer.style.display = 'none';
+                }
+            });
+        });
+
+        // Fungsi untuk memuat riwayat transaksi
+        function loadTransactionHistory() {
+            transactionList.innerHTML = '';
+            
+            if (transactions.length === 0) {
+                transactionList.innerHTML = '<p style="text-align: center; color: #64748b;">Belum ada transaksi</p>';
+                return;
+            }
+            
+            transactions.forEach(transaction => {
+                const transactionItem = document.createElement('div');
+                transactionItem.className = 'transaction-item';
+                
+                let statusClass = 'status-pending';
+                if (transaction.status === 'success') statusClass = 'status-success';
+                if (transaction.status === 'failed') statusClass = 'status-failed';
+                
+                transactionItem.innerHTML = `
+                    <div class="transaction-info">
+                        <h4>${transaction.gameName} - ${transaction.item}</h4>
+                        <p>ID: ${transaction.playerId} | ${transaction.date}</p>
+                    </div>
+                    <div class="transaction-status ${statusClass}">
+                        ${transaction.status === 'pending' ? 'Menunggu' : 
+                          transaction.status === 'success' ? 'Berhasil' : 'Gagal'}
+                    </div>
+                `;
+                
+                transactionList.appendChild(transactionItem);
+            });
+            
+            // Tampilkan riwayat transaksi
+            transactionHistory.style.display = 'block';
+        }
+
+        // Fungsi untuk memuat transaksi admin
+        function loadAdminTransactions() {
+            adminTransactionList.innerHTML = '';
+            
+            if (adminTransactions.length === 0) {
+                adminTransactionList.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #64748b;">Belum ada transaksi</td></tr>';
+                return;
+            }
+            
+            adminTransactions.forEach(transaction => {
+                const row = document.createElement('tr');
+                
+                let statusClass = 'status-pending';
+                let statusText = 'Menunggu';
+                if (transaction.status === 'success') {
+                    statusClass = 'status-success';
+                    statusText = 'Berhasil';
+                } else if (transaction.status === 'failed') {
+                    statusClass = 'status-failed';
+                    statusText = 'Gagal';
+                }
+                
+                row.innerHTML = `
+                    <td>${transaction.id}</td>
+                    <td>${transaction.gameName}</td>
+                    <td>${transaction.playerId}</td>
+                    <td>${transaction.item}</td>
+                    <td>${transaction.price}</td>
+                    <td><span class="transaction-status ${statusClass}">${statusText}</span></td>
+                    <td>
+                        ${transaction.status === 'pending' ? 
+                          `<button class="btn btn-success" onclick="completeTransaction('${transaction.id}')">Selesai</button>
+                           <button class="btn btn-secondary" onclick="cancelTransaction('${transaction.id}')">Batal</button>` : 
+                          ''}
+                    </td>
+                `;
+                
+                adminTransactionList.appendChild(row);
+            });
+        }
+
+        // Fungsi untuk menyelesaikan transaksi (admin)
+        window.completeTransaction = function(transactionId) {
+            // Update status di transactions
+            const transaction = transactions.find(tx => tx.id === transactionId);
+            if (transaction) {
+                transaction.status = 'success';
+                localStorage.setItem('transactions', JSON.stringify(transactions));
+            }
+            
+            // Update status di adminTransactions
+            const adminTx = adminTransactions.find(tx => tx.id === transactionId);
+            if (adminTx) {
+                adminTx.status = 'success';
+                localStorage.setItem('adminTransactions', JSON.stringify(adminTransactions));
+            }
+            
+            // Update UI
+            loadTransactionHistory();
+            loadAdminTransactions();
+            
+            alert('Transaksi berhasil diselesaikan!');
+        };
+
+        // Fungsi untuk membatalkan transaksi (admin)
+        window.cancelTransaction = function(transactionId) {
+            // Update status di transactions
+            const transaction = transactions.find(tx => tx.id === transactionId);
+            if (transaction) {
+                transaction.status = 'failed';
+                localStorage.setItem('transactions', JSON.stringify(transactions));
+            }
+            
+            // Update status di adminTransactions
+            const adminTx = adminTransactions.find(tx => tx.id === transactionId);
+            if (adminTx) {
+                adminTx.status = 'failed';
+                localStorage.setItem('adminTransactions', JSON.stringify(adminTransactions));
+            }
+            
+            // Update UI
+            loadTransactionHistory();
+            loadAdminTransactions();
+            
+            alert('Transaksi dibatalkan!');
+        };
+    </script>
+</body>
+</html>
